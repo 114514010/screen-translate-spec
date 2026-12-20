@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "audit line",
+  "description": "每个端本地追加写的一行 JSON（JSONL）。只记元数据，绕不记被翻译的原文/译文。",
+  "type": "object",
+  "required": ["ts", "end", "ev", "ok"],
+  "additionalProperties": false,
+  "properties": {
+    "ts": { "type": "integer", "minimum": 1700000000000, "description": "毫秒时间戳，UTC" },
+    "end": { "type": "string", "enum": ["android", "windows"] },
+    "ev": {
+      "type": "string",
+      "enum": ["start", "stop", "engine_call", "engine_fail", "engine_downgrade", "auth_fail", "term_add", "perm_denied"]
+    },
+    "plugin": { "type": "string", "pattern": "^[a-z][a-z0-9-]{0,23}$", "description": "功能标识，如 translate / ocr" },
+    "peer": { "type": "string", "maxLength": 64, "description": "服务端主机名或 IP，仅 engine_* 事件" },
+    "port": { "type": "integer", "minimum": 1, "maximum": 65535 },
+    "up": { "type": "integer", "minimum": 0, "description": "上行字节数" },
+    "down": { "type": "integer", "minimum": 0, "description": "下行字节数" },
+    "ms": { "type": "integer", "minimum": 0, "description": "耗时毫秒" },
+    "ok": { "type": "boolean" },
+    "note": { "type": "string", "maxLength": 120, "description": "错误码或短原因，不含用户内容" }
+  }
+}
