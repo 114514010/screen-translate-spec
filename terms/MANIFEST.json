@@ -1,10 +1,10 @@
 {
   "file": "terms.txt",
-  "sha256": "88c842d6e5bd777465ebe80f9f70b5a3adf92f9c572320ee815bfb869786c130",
-  "entries": 135,
-  "comment_lines": 1,
+  "sha256": "8ecd7a675af5b9ab3c06b141a7bebc6a2f1bbec9cd0c99db8a6b7b585c31a6cb",
+  "entries": 157,
+  "comment_lines": 3,
   "format": "原文 => 译法 | 常见错译1, 错译2 @@ 语境正则",
   "direction": "en->zh",
-  "spec_version": "1.0.0",
-  "raw_lines": 137
+  "spec_version": "1.1.0",
+  "raw_lines": 161
 }
