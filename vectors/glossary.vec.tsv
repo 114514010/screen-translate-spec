@@ -1,0 +1,15 @@
+# 术语向量（测试用，各端必须跑同一份）
+# 格式：id <TAB> 原文 <TAB> 必须命中(en=zh，分号分隔) <TAB> 禁止命中(分号分隔，可空)
+# 说明：命中=该术语应被识别，且译文里必须出现右侧的中文；禁止命中=该术语不得被识别（语境守卫应拦住）
+g01	Attention mechanism is the key idea of this paper.	attention mechanism=注意力机制	
+g02	A 12-layer Transformer encoder with 8 heads.	transformer=Transformer	
+g03	The power transformer failed during the storm.		transformer
+g04	Tokenize the input token sequence before batching.	token=词元	
+g05	Fine-tuning a large language model costs a lot.	fine-tuning=微调;large language model=大语言模型	
+g06	Our model reaches 0.93 accuracy on the test set.	accuracy=准确率	
+g07	We report precision and recall for each class.	precision=精确率;recall=召回率	
+g08	Subtoken level features are ignored here.		
+g09	Weak scaling efficiency drops to 80% on 64 nodes.	weak scaling efficiency=弱扩展效率	
+g10	Continual learning avoids catastrophic forgetting.	continual learning=持续学习	
+g11	The backbone network is a ResNet-50.	backbone=主干	
+g12	A man-in-the-middle can read the plaintext.	man-in-the-middle=中间人	
