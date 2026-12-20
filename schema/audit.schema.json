@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "audit line",
-  "description": "每个端本地追加写的一行 JSON（JSONL）。只记元数据，绕不记被翻译的原文/译文。",
+  "description": "每个端本地追加写的一行 JSON（JSONL）。只记元数据，绝不记录被翻译的原文/译文。",
   "type": "object",
   "required": ["ts", "end", "ev", "ok"],
   "additionalProperties": false,
