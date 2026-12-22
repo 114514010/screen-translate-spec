@@ -1,0 +1,29 @@
+{
+  "vector": "update",
+  "version": 1,
+  "source": "schema/update-api.md 第 32、36-37 行的可执行版本",
+  "note": "release 里的 @pkg 表示填入被测包的 sha256；expect=reject 表示必须抛错且不留任何落地",
+  "cases": [
+    {
+      "name": "missing_sha_rejects",
+      "why": "既无 asset.digest 也无说明里的 sha256",
+      "release": { "version": "0.2.0", "url": "https://github.com/x", "size": 100 },
+      "expect": "reject",
+      "audit": "update_no_sha"
+    },
+    {
+      "name": "sha_mismatch_rejects",
+      "why": "给的 sha256 与下载到的字节不符",
+      "release": { "version": "0.2.0", "url": "https://github.com/x", "size": 100, "sha256": "deadbeef" },
+      "expect": "reject",
+      "audit": "update_sha_mismatch"
+    },
+    {
+      "name": "sha_match_accepts",
+      "why": "sha256 与包一致，允许落地并切换 current",
+      "release": { "version": "0.2.0", "url": "https://github.com/x", "size": 100, "sha256": "@pkg" },
+      "expect": "accept",
+      "audit": "update_applied"
+    }
+  ]
+}
